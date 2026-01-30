@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プレジデントクラブ SNS運用マニュアル</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 15mm;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px 60px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 50px 60px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 4px solid #3b82f6;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            font-size: 1.6rem;
+        }
+        
+        .subsection-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #1e40af;
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box {
+            background: #eff6ff;
+            border-left: 5px solid #3b82f6;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fef2f2;
+            border-left: 5px solid #ef4444;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 25px 0;
+        }
+        
+        .card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 12px 0;
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+        
+        
+        .highlight {
+            /* iOS Safariのフルページスクショ(PDF化)でlinear-gradientが文字に被さる不具合対策 */
+            font-weight: bold;
+            background: none;
+            box-shadow: inset 0 -0.6em 0 #fde047;
+            padding: 0 4px;
+        }
+
+        /* iOS Safari向けの安全策（念のため） */
+        @supports (-webkit-touch-callout: none) {
+            .highlight {
+                background: none;
+                box-shadow: inset 0 -0.6em 0 #fde047;
+            }
+        }
+
+        /* 印刷 / PDF化（フルページスクショ含む）向け */
+        @media print {
+            .highlight {
+                background: none !important;
+                box-shadow: inset 0 -0.6em 0 #fde047 !important;
+            }
+        }
+.badge {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .badge-warning {
+            background: #ef4444;
+        }
+        
+        .badge-success {
+            background: #22c55e;
+        }
+        
+        .flow-step {
+            background: white;
+            border: 3px solid #3b82f6;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .flow-step::before {
+            content: attr(data-step);
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #3b82f6;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        
+        th {
+            background: #1e3a8a;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        
+        .footer {
+            background: #1e293b;
+            color: white;
+            padding: 30px 60px;
+            text-align: center;
+        }
+        
+        .icon-large {
+            font-size: 3rem;
+            color: #3b82f6;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                font-size: 14px;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <div class="header">
+            <h1><i class="fas fa-users"></i> プレジデントクラブ</h1>
+            <div class="subtitle">SNS運用マニュアル（Instagram & Threads）</div>
+            <div style="margin-top: 20px; font-size: 0.95rem; opacity: 0.9;">
+                <i class="fas fa-map-marker-alt"></i> 吉原エリア | 
+                <i class="fas fa-user-tie"></i> 作成者：吉村
+            </div>
+        </div>
+
+        <!-- コンテンツ -->
+        <div class="content">
+            
+            <!-- セクション1: はじめに -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-star"></i>
+                    はじめに - SNS運用の重要性
+                </div>
+                
+                <div class="success-box">
+                    <p style="font-size: 1.1rem; line-height: 1.9; margin-bottom: 0;">
+                        <strong>このマニュアルの目的：</strong><br>
+                        InstagramとThreadsを効果的に活用し、<span class="highlight">キャスト全員がSNS集客の重要性を理解し、積極的に取り組める環境</span>を作ることです。
+                        写メ日記だけでなく、SNSも強力な集客ツールとして活用していきましょう。
+                    </p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-chart-line" style="color: #22c55e;"></i>
+                            SNS運用のメリット
+                        </div>
+                        <ul style="margin: 0;">
+                            <li><strong>無料で使える最強の営業ツール</strong></li>
+                            <li>シティヘブンのランキング上昇に貢献</li>
+                            <li>キャスト個人のファン獲得</li>
+                            <li>店舗の認知度アップ</li>
+                            <li>リピーター・本指名の増加</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-bullseye" style="color: #3b82f6;"></i>
+                            運用の基本方針
+                        </div>
+                        <ul style="margin: 0;">
+                            <li><strong>毎日継続</strong>が最も重要</li>
+                            <li>キャストの個性を活かした投稿</li>
+                            <li>リットリンクへの誘導を重視</li>
+                            <li>ポジティブな内容で統一</li>
+                            <li>法的規制を遵守した表現</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- セクション2: Instagram運用 -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fab fa-instagram"></i>
+                    Instagram運用マニュアル
+                </div>
+
+                <div class="subsection-title">
+                    <i class="fas fa-images"></i>
+                    1. ストーリーズ投稿（最重要）
+                </div>
+                
+                <div class="info-box">
+                    <p style="font-size: 1.05rem; margin-bottom: 15px;"><strong><i class="fas fa-exclamation-circle"></i> 毎日必ず投稿！</strong></p>
+                    <p style="margin: 0; line-height: 1.9;">
+                        ストーリーズには<span class="highlight">キャスト個人のリットリンクページ</span>または<span class="highlight">シティヘブンの店舗ページ</span>へのリンクステッカーを必ず貼り付けます。
+                        これにより、SNSを活用しているキャストが有利になり、他のキャストにも「私もSNSをやってみよう」という意欲を持ってもらえます。
+                    </p>
+                </div>
+
+                <div class="flow-step" data-step="STEP 1">
+                    <strong>リンクステッカー付きストーリーズの作成手順</strong>
+                    <ol style="margin-top: 10px;">
+                        <li>キャストの写真やプロフィール画像を用意</li>
+                        <li>ストーリーズ編集画面でスタンプ → 「リンク」を選択</li>
+                        <li>キャストのリットリンクURLまたはシティヘブンURLを入力</li>
+                        <li>「〇〇ちゃんの詳細はこちら」など誘導テキストを追加</li>
+                        <li>毎日異なるキャストを紹介してローテーション</li>
+                    </ol>
+                </div>
+
+                <div class="subsection-title">
+                    <i class="fas fa-camera"></i>
+                    2. 通常投稿（フィード投稿）
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-clipboard-check"></i>
+                        投稿内容の基本ルール
+                    </div>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>画像：</strong>シティヘブンのプロフィール写真を二次利用（同じ枚数・同じ順番で投稿）</li>
+                        <li><strong>キャプション：</strong>源氏名 + 簡単なプロフィール（年齢、スタイル、得意プレイなど）</li>
+                        <li><strong>ハッシュタグ：</strong>#吉原 #ソープランド #プレジデントクラブ など（性的表現は避ける）</li>
+                        <li><strong>投稿頻度：</strong>週3〜4回を目安に、新人入店や写真更新のタイミングで投稿</li>
+                    </ul>
+                </div>
+
+                <div class="subsection-title">
+                    <i class="fas fa-user-circle"></i>
+                    3. プロフィール設定
+                </div>
+
+                <div class="info-box">
+                    <p style="margin-bottom: 15px;"><strong>プロフィール欄に必ず記載する内容：</strong></p>
+                    <ul style="margin: 0;">
+                        <li><strong>店舗のリットリンクURL</strong>（タップできるリンクとして設定）</li>
+                        <li><strong>DM誘導文：</strong>「ご予約・お問い合わせはDMで承ります💌」など</li>
+                        <li>営業時間、所在地（吉原）、店舗の特徴</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step" data-step="重要">
+                    <strong>DMへの返信対応</strong>
+                    <p style="margin: 10px 0 0 0;">
+                        お客様からのDMには<span class="highlight">必ず担当者が迅速に返信</span>してください。
+                        返信内容は丁寧かつ具体的に、予約方法や料金、キャストの空き状況などを案内します。
+                        <strong>即レスがお客様の来店率を高めます。</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- セクション3: Threads運用 -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-at"></i>
+                    Threads運用マニュアル
+                </div>
+
+                <div class="info-box">
+                    <p style="font-size: 1.05rem; margin-bottom: 15px;"><strong><i class="fas fa-pen"></i> 店長日記スタイルで毎日投稿</strong></p>
+                    <p style="margin: 0; line-height: 1.9;">
+                        Threadsは文章メインのSNSなので、<span class="highlight">親しみやすい「店長日記」スタイル</span>で投稿します。
+                        店舗の日常、吉原エリアのニュース、キャストの紹介など、読み物として楽しめる内容を心がけましょう。
+                    </p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-lightbulb"></i>
+                            投稿内容の例
+                        </div>
+                        <ul style="margin: 0;">
+                            <li><strong>店舗情報：</strong>新人入店、イベント告知、営業日のお知らせ</li>
+                            <li><strong>吉原ニュース：</strong>エリアの最新情報、季節のトピック</li>
+                            <li><strong>キャスト紹介：</strong>「今日のおすすめキャスト」として特徴を紹介</li>
+                            <li><strong>業界コラム：</strong>ソープの楽しみ方、マナーなど</li>
+                            <li><strong>日常の出来事：</strong>スタッフの雑談、店舗の裏側など</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-sync-alt"></i>
+                            Instagram連携のメリット
+                        </div>
+                        <p style="margin: 10px 0;">
+                            ThreadsはInstagramと連動しているため、以下のメリットがあります：
+                        </p>
+                        <ul style="margin: 0;">
+                            <li>Instagramのフォロワーに自動的にリーチ</li>
+                            <li>ストーリーズと併用で露出機会が2倍に</li>
+                            <li>文章で詳しく説明できる（画像の補足に最適）</li>
+                            <li>検索されやすく、新規顧客獲得に有効</li>
+                            <li>親近感が生まれ、リピーター獲得に貢献</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection-title">
+                    <i class="fas fa-keyboard"></i>
+                    投稿テンプレート例
+                </div>
+
+                <div style="background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 25px; margin: 20px 0;">
+                    <p style="margin: 0 0 15px 0; color: #64748b; font-size: 0.9rem;"><i class="fas fa-calendar-day"></i> 2026年1月30日の投稿例</p>
+                    <p style="margin: 0; line-height: 1.9;">
+                        【今日のプレジデントクラブ】<br><br>
+                        こんにちは！今日も吉原は賑わっています😊<br><br>
+                        本日のおすすめは「あゆみ」ちゃん！<br>
+                        清楚系の癒し系美女で、リピーター続出中です💕<br><br>
+                        明るい笑顔と丁寧な接客で、初めてのお客様も安心してご利用いただけます。<br><br>
+                        ご予約はDMまたはお電話で📞<br>
+                        #吉原 #ソープランド #プレジデントクラブ
+                    </p>
+                </div>
+            </div>
+
+            <!-- セクション4: 注意事項 -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    投稿時の注意事項とNG表現
+                </div>
+
+                <div class="warning-box">
+                    <p style="font-size: 1.05rem; margin-bottom: 15px;"><strong><i class="fas fa-ban"></i> 法的規制について（簡潔版）</strong></p>
+                    <p style="margin: 0 0 10px 0;">
+                        風営法および各SNSの利用規約により、性的表現や過度なアダルト表現は禁止されています。
+                        以下の点を守って投稿してください。
+                    </p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">カテゴリ</th>
+                            <th>絶対にNG（伏字も禁止）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>サービス関連</strong></td>
+                            <td>マ○ト、ス○ベ椅子、ベ○ト、ローシ○ン、コン○ーム、イ○（イった、イかせた等）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>身体部位</strong></td>
+                            <td>お○んちん、おま○こ、乳○、ち○び、ア○ル</td>
+                        </tr>
+                        <tr>
+                            <td><strong>行為表現</strong></td>
+                            <td>セ○クス、フ○ラ（直接的な表現）、パイ○リ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>その他</strong></td>
+                            <td>過度に性的なハッシュタグ、裏垢系ワード、年齢センシティブな画像</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <p style="margin-bottom: 15px;"><strong><i class="fas fa-check-circle"></i> OK表現の例</strong></p>
+                    <ul style="margin: 0;">
+                        <li>「癒しのひととき」「至福の時間」「特別なサービス」など<strong>婉曲的な表現</strong></li>
+                        <li>「スタイル抜群」「美肌」「Gカップ」など<strong>身体的特徴の客観的表現</strong></li>
+                        <li>「丁寧な接客」「おもてなし」「リラックス」など<strong>サービス品質の表現</strong></li>
+                        <li>キャストの性格や趣味など<strong>人となりがわかる内容</strong></li>
+                    </ul>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-times-circle" style="color: #ef4444;"></i>
+                            その他の禁止事項
+                        </div>
+                        <ul style="margin: 0;">
+                            <li>顔出しNGのキャストの顔を無断掲載</li>
+                            <li>他店や他キャストの誹謗中傷</li>
+                            <li>料金の不当表示や誇大広告</li>
+                            <li>ネガティブな投稿（愚痴、病み投稿など）</li>
+                            <li>個人情報の漏洩（本名、住所など）</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-shield-alt" style="color: #22c55e;"></i>
+                            安全な運用のために
+                        </div>
+                        <ul style="margin: 0;">
+                            <li>投稿前に内容を必ず確認</li>
+                            <li>不安な表現は上司に相談</li>
+                            <li>AIによる自動検出が強化されている</li>
+                            <li>規約違反はアカウント凍結のリスク</li>
+                            <li>常にポジティブで品のある表現を心がける</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- セクション5: 日々の運用フロー -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-tasks"></i>
+                    日々の運用フロー
+                </div>
+
+                <div class="success-box">
+                    <p style="font-size: 1.05rem; margin-bottom: 0;"><strong><i class="fas fa-calendar-check"></i> このフローを習慣化すれば、集客力が確実にアップします！</strong></p>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <div class="flow-step" data-step="毎朝">
+                        <strong>Instagram ストーリーズ投稿</strong>
+                        <ul style="margin: 10px 0 0 0;">
+                            <li>その日出勤するキャストまたは人気キャストのストーリーズを作成</li>
+                            <li>リットリンクまたはシティヘブンへのリンクステッカーを必ず貼る</li>
+                            <li>「本日出勤中！」「ご予約受付中」など状況がわかる文言を追加</li>
+                        </ul>
+                    </div>
+
+                    <div class="flow-step" data-step="午前中">
+                        <strong>Threads 投稿</strong>
+                        <ul style="margin: 10px 0 0 0;">
+                            <li>店長日記スタイルで本日の営業情報やキャスト紹介を投稿</li>
+                            <li>200〜400文字程度で読みやすくまとめる</li>
+                            <li>吉原エリアの情報や季節のトピックを織り交ぜる</li>
+                        </ul>
+                    </div>
+
+                    <div class="flow-step" data-step="随時">
+                        <strong>DM対応とエンゲージメント</strong>
+                        <ul style="margin: 10px 0 0 0;">
+                            <li>お客様からのDMには<strong>1時間以内を目標に返信</strong></li>
+                            <li>質問内容に応じて、予約方法・料金・キャスト情報を丁寧に案内</li>
+                            <li>他アカウントのコメントやいいねにも積極的に反応</li>
+                        </ul>
+                    </div>
+
+                    <div class="flow-step" data-step="週3〜4回">
+                        <strong>Instagram フィード投稿</strong>
+                        <ul style="margin: 10px 0 0 0;">
+                            <li>新人入店、写真更新、イベント告知のタイミングで投稿</li>
+                            <li>シティヘブンの写真を二次利用（手間を省く）</li>
+                            <li>キャプションには源氏名とプロフィールを記載</li>
+                        </ul>
+                    </div>
+
+                    <div class="flow-step" data-step="月1回">
+                        <strong>効果測定と改善</strong>
+                        <ul style="margin: 10px 0 0 0;">
+                            <li>Instagramインサイトでフォロワー数・リーチ数・エンゲージメント率を確認</li>
+                            <li>どのキャストの投稿が反応が良かったかを分析</li>
+                            <li>Threads投稿のいいね数やリプライ数をチェック</li>
+                            <li>改善点を次月の運用に反映</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- セクション6: キャストへの働きかけ -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-users-cog"></i>
+                    キャストのSNS集客への意欲を高める方法
+                </div>
+
+                <div class="success-box">
+                    <p style="font-size: 1.05rem; margin-bottom: 15px;"><strong><i class="fas fa-star"></i> 最重要テーマ：全キャストがSNSに取り組む環境づくり</strong></p>
+                    <p style="margin: 0; line-height: 1.9;">
+                        写メ日記だけでなく、<span class="highlight">SNS集客にも力を入れてもらう</span>ことが店舗全体の売上アップに繋がります。
+                        そのために、SNSを活用しているキャストが「得をする」仕組みを明確に示すことが重要です。
+                    </p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-trophy"></i>
+                            SNS活用キャストの優遇施策
+                        </div>
+                        <ul style="margin: 0;">
+                            <li><strong>ストーリーズでの紹介頻度UP：</strong>リットリンクを持つキャストを優先的に紹介</li>
+                            <li><strong>フィード投稿での露出：</strong>SNSアカウント保有者は通常投稿でも紹介</li>
+                            <li><strong>シティヘブンランキング連動：</strong>SNSからのアクセスでランキングUP効果を説明</li>
+                            <li><strong>実績の可視化：</strong>「SNS経由での指名〇件！」と具体的な成果を共有</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            教育・サポート体制
+                        </div>
+                        <ul style="margin: 0;">
+                            <li><strong>SNS講習会の開催：</strong>リットリンクの作り方、効果的な投稿方法を教える</li>
+                            <li><strong>個別サポート：</strong>SNSが苦手なキャストには個別で丁寧にサポート</li>
+                            <li><strong>成功事例の共有：</strong>「〇〇ちゃんはSNSで指名が倍増」など具体例を提示</li>
+                            <li><strong>投稿サンプル提供：</strong>真似するだけでOKなテンプレートを用意</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 30px;">
+                    <p style="margin-bottom: 15px;"><strong><i class="fas fa-lightbulb"></i> モチベーションアップのコツ</strong></p>
+                    <ul style="margin: 0;">
+                        <li><strong>「SNS = 難しい」ではなく「SNS = 簡単に稼げる」</strong>というイメージを植え付ける</li>
+                        <li>写メ日記と同じくらい重要であることを繰り返し伝える</li>
+                        <li>小さな成果でも褒める（「フォロワー増えたね！」「いい投稿だった！」）</li>
+                        <li>店舗全体でSNSに取り組む雰囲気を作る</li>
+                        <li>定期的にSNS運用状況をチェックし、フォローアップする</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- セクション7: まとめ -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-check-double"></i>
+                    まとめ - 継続が成功のカギ
+                </div>
+
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px; padding: 35px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 20px;">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 style="font-size: 1.6rem; margin-bottom: 20px; font-weight: bold;">SNS運用は「継続」が最も重要</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.9; margin: 0;">
+                        毎日の小さな積み重ねが、確実に集客力アップに繋がります。<br>
+                        このマニュアルを参考に、今日から実践していきましょう！<br><br>
+                        <strong>Instagram ストーリーズ毎日投稿 + Threads毎日投稿 = 最強の集客導線</strong>
+                    </p>
+                </div>
+
+                <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+                    <div style="text-align: center; padding: 25px; background: #eff6ff; border-radius: 12px;">
+                        <div class="icon-large"><i class="fas fa-calendar-alt"></i></div>
+                        <h4 style="font-size: 1.2rem; font-weight: bold; color: #1e3a8a; margin-bottom: 10px;">毎日投稿</h4>
+                        <p style="margin: 0; color: #475569;">Instagramストーリーズ<br>Threads投稿</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: #f0fdf4; border-radius: 12px;">
+                        <div class="icon-large" style="color: #22c55e;"><i class="fas fa-link"></i></div>
+                        <h4 style="font-size: 1.2rem; font-weight: bold; color: #166534; margin-bottom: 10px;">リンク誘導</h4>
+                        <p style="margin: 0; color: #475569;">リットリンク<br>シティヘブン</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 25px; background: #fef2f2; border-radius: 12px;">
+                        <div class="icon-large" style="color: #ef4444;"><i class="fas fa-shield-alt"></i></div>
+                        <h4 style="font-size: 1.2rem; font-weight: bold; color: #991b1b; margin-bottom: 10px;">規制遵守</h4>
+                        <p style="margin: 0; color: #475569;">NG表現を避ける<br>品のある投稿</p>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 40px;">
+                    <p style="font-size: 1.05rem; margin-bottom: 10px;"><strong><i class="fas fa-question-circle"></i> 困ったことがあれば</strong></p>
+                    <p style="margin: 0; line-height: 1.8;">
+                        投稿内容に迷ったら、必ず上司に相談してください。<br>
+                        規約違反によるアカウント凍結を防ぐため、慎重に運用しましょう。<br>
+                        <strong>このマニュアルを活用して、プレジデントクラブのSNS集客を成功させましょう！</strong>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- フッター -->
+        <div class="footer">
+            <p style="font-size: 1.1rem; margin-bottom: 10px;">
+                <i class="fas fa-building"></i> プレジデントクラブ SNS運用マニュアル
+            </p>
+            <p style="font-size: 0.95rem; opacity: 0.8; margin: 0;">
+                作成者：吉村 | 作成日：2026年1月30日
+            </p>
+        </div>
+    </div>
+</body>
+</html>
